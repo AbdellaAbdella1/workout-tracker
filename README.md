@@ -1,5 +1,9 @@
 # WorkoutTracker
 
+# WorkoutTracker
+
+![WorkoutTracker Homepage](./static/images/screenshot.jpg)
+
 A full-stack web application for logging workout sessions, tracking exercises,
 and monitoring fitness progress over time.
 
