@@ -1,0 +1,97 @@
+/* ==========================================================================
+   style.css — Custom styles for WorkoutTracker
+   Supplements Bootstrap 5; does NOT override its reset.
+   ========================================================================== */
+
+/* ---------- Root / variables ---------- */
+:root {
+  --wt-primary: #0d6efd;
+  --wt-card-hover-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Body ---------- */
+body {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* ---------- Navbar tweaks ---------- */
+.navbar-brand {
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Hero section ---------- */
+.hero {
+  background: linear-gradient(135deg, #e9f1ff 0%, #f8f9fa 100%);
+  border-radius: 1rem;
+  padding: 3rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* ---------- Workout cards ---------- */
+.workout-card {
+  transition: box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.workout-card:hover {
+  box-shadow: var(--wt-card-hover-shadow);
+  transform: translateY(-2px);
+}
+
+/* ---------- Tables ---------- */
+.table th {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border-radius: 0.5rem;
+}
+
+/* ---------- Form fields ---------- */
+.form-control:focus {
+  border-color: var(--wt-primary);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.2);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  font-size: 0.85rem;
+}
+
+/* ---------- Accessibility: skip link (keyboard users) ---------- */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--wt-primary);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 9999;
+  border-bottom-right-radius: 0.5rem;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 576px) {
+  .hero {
+    padding: 2rem 1rem;
+  }
+
+  h1.display-4 {
+    font-size: 2rem;
+  }
+}

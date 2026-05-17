@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}My Workouts – WorkoutTracker{% endblock %}
+
+{% block content %}
+
+<!-- Page header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h2 mb-0">
+    <i class="bi bi-speedometer2 me-2 text-primary" aria-hidden="true"></i>
+    My Workouts
+  </h1>
+  <a href="{{ url_for('add_workout') }}" class="btn btn-primary">
+    <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>New Workout
+  </a>
+</div>
+
+<!-- Workout list -->
+{% if workouts %}
+  <div class="row g-3">
+    {% for workout in workouts %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm workout-card">
+          <div class="card-body">
+
+            <h2 class="h5 card-title">
+              <i class="bi bi-journal-text me-1 text-primary" aria-hidden="true"></i>
+              {{ workout.title }}
+            </h2>
+
+            {% if workout.description %}
+              <p class="card-text text-muted small">
+                {{ workout.description | truncate(80) }}
+              </p>
+            {% endif %}
+
+            <p class="text-muted small mb-2">
+              <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>
+              {{ workout.date.strftime('%d %b %Y') }}
+              &nbsp;|&nbsp;
+              <i class="bi bi-list-check me-1" aria-hidden="true"></i>
+              {{ workout.exercise_count }} exercise{{ 's' if workout.exercise_count != 1 else '' }}
+            </p>
+
+          </div>
+
+          <div class="card-footer bg-transparent d-flex gap-2">
+            <a
+              href="{{ url_for('workout_detail', workout_id=workout.id) }}"
+              class="btn btn-sm btn-outline-primary flex-grow-1"
+              aria-label="View workout: {{ workout.title }}"
+            >
+              <i class="bi bi-eye me-1" aria-hidden="true"></i>View
+            </a>
+            <a
+              href="{{ url_for('edit_workout', workout_id=workout.id) }}"
+              class="btn btn-sm btn-outline-secondary"
+              aria-label="Edit workout: {{ workout.title }}"
+            >
+              <i class="bi bi-pencil" aria-hidden="true"></i>
+            </a>
+            <a
+              href="{{ url_for('delete_workout', workout_id=workout.id) }}"
+              class="btn btn-sm btn-outline-danger"
+              aria-label="Delete workout: {{ workout.title }}"
+            >
+              <i class="bi bi-trash" aria-hidden="true"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+{% else %}
+  <!-- Empty state -->
+  <div class="text-center py-5 text-muted">
+    <i class="bi bi-journal-plus display-3 mb-3" aria-hidden="true"></i>
+    <p class="lead">No workouts yet.</p>
+    <a href="{{ url_for('add_workout') }}" class="btn btn-primary">
+      Log your first workout
+    </a>
+  </div>
+{% endif %}
+
+{% endblock %}

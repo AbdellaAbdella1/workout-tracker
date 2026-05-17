@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Welcome – WorkoutTracker{% endblock %}
+
+{% block content %}
+<!-- Hero section -->
+<section class="hero text-center py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <i class="bi bi-activity display-1 text-primary" aria-hidden="true"></i>
+      <h1 class="display-4 fw-bold mt-3">Track Your Fitness Journey</h1>
+      <p class="lead text-muted">
+        Log workouts, track exercises, and monitor your progress — all in one place.
+      </p>
+      <div class="d-flex gap-3 justify-content-center mt-4">
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+          <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Get Started Free
+        </a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline-secondary btn-lg">
+          Log In
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features section -->
+<section class="mt-5" aria-labelledby="features-heading">
+  <h2 id="features-heading" class="text-center mb-4">Why WorkoutTracker?</h2>
+  <div class="row g-4">
+
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm text-center p-4">
+        <i class="bi bi-journal-plus display-5 text-primary mb-3" aria-hidden="true"></i>
+        <h3 class="h5">Log Workouts</h3>
+        <p class="text-muted">Create named workout sessions and add as many exercises as you need.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm text-center p-4">
+        <i class="bi bi-graph-up-arrow display-5 text-success mb-3" aria-hidden="true"></i>
+        <h3 class="h5">Track Progress</h3>
+        <p class="text-muted">See sets, reps, and weight over time — know exactly how far you've come.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm text-center p-4">
+        <i class="bi bi-shield-lock display-5 text-warning mb-3" aria-hidden="true"></i>
+        <h3 class="h5">Secure & Private</h3>
+        <p class="text-muted">Your data belongs to you. Passwords are hashed; only you see your workouts.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

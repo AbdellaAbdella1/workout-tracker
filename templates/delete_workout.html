@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Delete Workout – WorkoutTracker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+
+    <div class="card border-danger shadow-sm">
+      <div class="card-body p-4 text-center">
+
+        <i class="bi bi-exclamation-triangle-fill display-4 text-danger mb-3" aria-hidden="true"></i>
+        <h1 class="h3">Delete Workout?</h1>
+
+        <p class="text-muted">
+          You are about to permanently delete
+          <strong>{{ workout.title }}</strong>
+          and all {{ workout.exercise_count }}
+          exercise{{ 's' if workout.exercise_count != 1 else '' }} in it.
+          This cannot be undone.
+        </p>
+
+        <div class="d-flex gap-3 justify-content-center mt-4">
+          <!-- POST to confirm deletion -->
+          <form method="POST" action="{{ url_for('delete_workout', workout_id=workout.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ generate_csrf() if not config.TESTING else '' }}" />
+            <button type="submit" class="btn btn-danger">
+              <i class="bi bi-trash me-1" aria-hidden="true"></i>Yes, Delete
+            </button>
+          </form>
+
+          <a href="{{ url_for('workout_detail', workout_id=workout.id) }}"
+             class="btn btn-outline-secondary">
+            Cancel
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
